@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest identifier="polyCrewAcademySCORM12" version="1.0"
+  xmlns="http://www.imsproject.org/xsd/imscp_rootv1p1p2"
+  xmlns:adlcp="http://www.adlnet.org/xsd/adlcp_rootv1p2"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="
+    http://www.imsproject.org/xsd/imscp_rootv1p1p2 imscp_rootv1p1p2.xsd
+    http://www.adlnet.org/xsd/adlcp_rootv1p2 adlcp_rootv1p2.xsd">
+
+  <!-- General course info -->
+  <metadata>
+    <schema>ADL SCORM</schema>
+    <schemaversion>1.2</schemaversion>
+  </metadata>
+
+  <!-- Course structure -->
+  <organizations default="org1">
+    <organization identifier="org1">
+      <title>Poly Crew Academy</title>
+      <item identifier="item1" identifierref="resource1" isvisible="true">
+        <title>קבלת הזמנות בדלפק</title>
+      </item>
+    </organization>
+  </organizations>
+
+  <!-- Resources: every file in the package -->
+  <resources>
+    <resource identifier="resource1"
+              type="webcontent"
+              adlcp:scormType="sco"
+              href="index.html">
+      <file href="index.html"/>
+      <file href="css/bootstrap-grid.rtl.min.css"/>
+      <file href="css/bootstrap-utilities.rtl.min.css"/>
+      <file href="css/style.css"/>
+      <file href="js/SCORM_API_wrapper.js"/>
+      <file href="js/scorm.js"/>
+      <file href="js/data.js"/>
+      <file href="js/app.js"/>
+      <file href="audio/rb-1.wav"/>
+      <file href="audio/rb-2.wav"/>
+      <file href="audio/rb-3.wav"/>
+      <file href="audio/rb-4.wav"/>
+      <file href="audio/rb-5.wav"/>
+      <file href="audio/rb-6.wav"/>
+      <file href="audio/rb-7.wav"/>
+      <file href="audio/rb-mine.wav"/>
+    </resource>
+  </resources>
+
+</manifest>

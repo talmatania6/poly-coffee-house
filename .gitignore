@@ -1,0 +1,11 @@
+# Local secrets (Google AI Studio key used only by the voice tool)
+.env
+.env.example
+
+# Work files that are not part of the module
+*.zip
+*.pdf
+hero-options.html
+characters-options.html
+tools/
+.claude/

@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Poly Crew Academy | לקחת הזמנה בלי לנחש</title>
+
+  <meta name="description" content="לומדה אינטראקטיבית של 10 דקות לעובדי דלפק חדשים ב-poly coffeehouse: לאסוף את כל פרטי ההזמנה, לשאול שאלות הבהרה, לברר אלרגיות ולחזור על ההזמנה לפני שהיא עוברת להכנה.">
+  <meta name="keywords" content="poly coffeehouse, הדרכה לבית קפה, עובדי דלפק, לקיחת הזמנות, שאלות הבהרה, אלרגיות, חזרה על ההזמנה, מיקרו-למידה">
+  <meta name="author" content="Poly Crew Academy">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#ffd23f">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Poly Crew Academy | לקחת הזמנה בלי לנחש">
+  <meta property="og:description" content="משמרת בוקר אחת, כמה לקוחות, אפס ניחושים. לומדה של 10 דקות לעובדי דלפק.">
+  <meta property="og:locale" content="he_IL">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='7' fill='%23ffd23f' stroke='%23111' stroke-width='3'/%3E%3Ctext x='16' y='22' font-family='Impact,Arial Black' font-size='15' text-anchor='middle' fill='%23d7261e'%3Ep%3C/text%3E%3C/svg%3E">
+
+  <!-- Fonts (Google Fonts, SIL Open Font License).
+       Display: Phudu (Latin) + Karantina (Hebrew). Body: Inter (Latin) + Heebo (Hebrew). Receipts: Courier Prime. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Phudu:wght@600;800;900&family=Karantina:wght@400;700&family=Inter:wght@400;600;800&family=Heebo:wght@400;500;700;800;900&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5.3.3, RTL build: grid + utility classes only (its Reboot base layer is not loaded,
+       so the module's own type and buttons stay as designed). MIT license, kept locally for the SCORM package. -->
+  <link href="css/bootstrap-grid.rtl.min.css" rel="stylesheet">
+  <link href="css/bootstrap-utilities.rtl.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+</head>
+
+<body class="is-intro">
+  <a class="skip-link" href="#main">דילוג לתוכן</a>
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- ========== OPENING SHUTTER (a heavy metal shutter that rolls up) ========== -->
+  <div class="shutter" id="shutter" aria-labelledby="shutter-title">
+    <div class="shutter__slats" aria-hidden="true"></div>
+    <div class="shutter__content">
+      <p class="shutter__kicker">לומדה לעובדי דלפק <span aria-hidden="true">/</span> 10 דק׳</p>
+      <p class="shutter__title" id="shutter-title" dir="ltr">POLY</p>
+      <p class="shutter__sub" dir="ltr">coffeehouse</p>
+      <!-- A hanging door sign: drag it sideways (or tap / press Enter) to flip it from סגור to פתוח -->
+      <div class="open-sign">
+        <span class="open-sign__hook" aria-hidden="true"></span>
+        <button class="open-sign__board" type="button" id="shutter-open" role="switch" aria-checked="false">
+          <span class="open-sign__face open-sign__face--closed" aria-hidden="true">סגור</span>
+          <span class="open-sign__edge" aria-hidden="true"></span>
+          <span class="open-sign__face open-sign__face--open" aria-hidden="true">פתוח</span>
+        </button>
+      </div>
+      <p class="open-sign__hint" aria-hidden="true"><span class="drag-hint"><i></i></span>גררו את השלט הצידה כדי להפוך אותו</p>
+    </div>
+    <div class="shutter__handle" aria-hidden="true"></div>
+  </div>
+
+  <!-- Accessibility: pause every animation (stays on above the opening shutter too) -->
+  <button class="calm-toggle" id="calm-toggle" type="button" aria-pressed="false" aria-label="עצירת אנימציות ותנועה"><span class="calm-toggle__icon" aria-hidden="true"></span><span class="calm-toggle__text">עצירת אנימציות</span><span class="calm-toggle__short" aria-hidden="true">עצירת תנועה</span></button>
+
+  <!-- ========== TOP BAR: logo, progress cup, stages list (hidden on the opening screen) ========== -->
+  <header class="topbar">
+    <a class="stamp" href="#welcome" aria-label="poly coffeehouse, חזרה להתחלה" dir="ltr">
+      <span class="stamp__word">poly</span>
+      <span class="stamp__sub">coffeehouse</span>
+    </a>
+    <div class="topbar__tools d-flex align-items-center">
+      <div class="progress-cup" id="progress-bar" role="progressbar" aria-label="התקדמות בלומדה" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <span class="progress-cup__cup" aria-hidden="true"><span class="progress-cup__fill" id="progress-fill"></span></span>
+        <span class="progress-cup__label" id="progress-label"></span>
+        <span class="visually-hidden" id="progress-pct">0%</span>
+      </div>
+      <button class="pill pill--small nav-toggle" type="button" id="nav-toggle" aria-controls="stage-nav" aria-expanded="false">
+        <span class="nav-toggle__bars" aria-hidden="true"></span><span class="nav-toggle__label">פרקים</span>
+      </button>
+    </div>
+    <nav class="drawer" id="stage-nav" aria-label="פרקי הלומדה">
+      <ol class="stage-nav list-reset">
+        <li><a class="stage-link" href="#welcome" data-stage="welcome"><span class="stage-link__num" aria-hidden="true">▸</span>פתיחה</a></li>
+        <li><a class="stage-link" href="#ticket" data-stage="ticket"><span class="stage-link__num">01</span>מה יש בהזמנה</a></li>
+        <li><a class="stage-link" href="#counter" data-stage="counter"><span class="stage-link__num">02</span>דנה בדלפק</a></li>
+        <li><a class="stage-link" href="#build" data-stage="build"><span class="stage-link__num">03</span>מכינים לעומר</a></li>
+        <li><a class="stage-link" href="#allergy" data-stage="allergy"><span class="stage-link__num">04</span>אלרגיות</a></li>
+        <li><a class="stage-link" href="#readback" data-stage="readback"><span class="stage-link__num">05</span>הקראה חוזרת</a></li>
+        <li><a class="stage-link" href="#final" data-stage="final"><span class="stage-link__num">06</span>המשמרת</a></li>
+        <li><a class="stage-link" href="#done" data-stage="done"><span class="stage-link__num" aria-hidden="true">✓</span>סיום</a></li>
+      </ol>
+    </nav>
+  </header>
+
+  <!-- LMS connection notice (shown by js/scorm.js when results are not saved) -->
+  <div class="lms-notice" id="lms-notice" role="status" hidden>
+    <p class="lms-notice__text" id="lms-notice-text"></p>
+    <button class="lms-notice__close" type="button" id="lms-notice-close">הבנתי</button>
+  </div>
+
+  <main id="main">
+
+    <!-- ========== OPENING · WELCOME: title + a living coffeehouse with the shift supervisor ========== -->
+    <section class="stage scene hero hero--print" id="welcome" data-stage="welcome" aria-labelledby="welcome-title">
+      <div class="container hero__grid">
+        <div class="hero__copy">
+          <p class="hero__label">לומדה לעובדי דלפק · 10 דקות</p>
+          <h1 class="sign-title hero__title" id="welcome-title">
+            <span class="brush">לקחת הזמנה.</span>
+            <span class="brush brush--red">בלי לנחש.</span>
+          </h1>
+          <p class="hero__sub">כל פרט בהזמנה מקבל תשובה לפני שהיא עוברת להכנה: גודל, חלב, שינויים, ותמיד אלרגיה.</p>
+          <button class="hero__go js-next" type="button" data-next="ticket">בואו נתחיל <span class="arw" aria-hidden="true"></span></button>
+          <p class="hero__with"><span class="hero__avatar" aria-hidden="true"><span class="person" data-person="boss" data-mood="happy"></span></span>רותם, האחמ"שית, איתכם לאורך כל המשמרת</p>
+        </div>
+        <div class="hero__printer" aria-hidden="true">
+          <div class="tp">
+            <div class="tp__body"><span class="tp__led"></span><span class="tp__brand" dir="ltr">POLY</span></div>
+            <div class="tp__slot"></div>
+            <div class="tp__paper" id="hero-ticket"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 01 · WHAT'S IN AN ORDER ========== -->
+    <section class="stage scene scene--sky" id="ticket" data-stage="ticket" aria-labelledby="ticket-title" hidden>
+      <!-- Pinned scroll story: title + receipt + cards form one block, centered on screen -->
+      <div class="story" id="fields-story">
+        <div class="story__pin">
+          <div class="container">
+            <header class="section-head section-head--tight">
+              <p class="tag">פרק 01 · מה יש בהזמנה</p>
+              <h2 class="sign-title" id="ticket-title">לכל הזמנה יש <span class="brush brush--red">מבנה</span>.</h2>
+              <div class="guide" data-guide="ticket"></div>
+            </header>
+          </div>
+          <div class="container story__grid">
+            <div class="story__receipt"><div class="receipt-wrap" id="story-receipt"></div></div>
+            <div class="story__cards">
+              <p class="story__count" id="story-count" aria-hidden="true"></p>
+              <ol class="list-reset story__list" id="story-cards"></ol>
+              <ol class="list-reset story__rail" id="story-rail" aria-hidden="true"></ol>
+            </div>
+          </div>
+          <p class="story__cue" id="story-cue" aria-hidden="true"><span class="story__cue-text">גללו למטה לפרט הבא</span><span class="story__cue-mouse"><i></i></span></p>
+        </div>
+      </div>
+
+      <div class="container">
+        <!-- Ask vs. assume: illustrated two-take scene -->
+        <div class="chunk reveal">
+          <h3 class="sign-sub">שואלים. לא <span class="brush brush--red">מניחים</span>.</h3>
+          <p class="instruction" id="scene-instruction"></p>
+          <div class="ask-scene" id="ask-scene">
+            <p class="ask-scene__order" id="scene-order"></p>
+            <div class="ask-scene__stage" aria-live="polite">
+              <div class="bubble ask-scene__b-bubble" id="scene-barista"></div>
+              <div class="bubble bubble--end ask-scene__c-bubble" id="scene-customer"></div>
+              <figure class="person ask-scene__barista" data-person="you" data-mood="neutral" aria-hidden="true"></figure>
+              <div class="ask-scene__cup" id="scene-cup" aria-hidden="true"></div>
+              <figure class="person ask-scene__customer" data-person="guest" data-mood="neutral" aria-hidden="true"></figure>
+              <p class="ask-scene__stamp" id="scene-stamp"></p>
+            </div>
+            <div class="ask-scene__takes" role="group" aria-label="בחרו דרך">
+              <button class="pill pill--milk" type="button" data-take="guess">מנחשים</button>
+              <button class="pill pill--milk" type="button" data-take="ask">שואלים</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Deck: question or guess? -->
+        <div class="chunk reveal">
+          <h3 class="sign-sub">שאלה או ניחוש?</h3>
+          <p class="instruction" id="deck-instruction"></p>
+          <div class="deck" id="deck"></div>
+        </div>
+
+        <div class="stage-next">
+          <button class="pill pill--ink js-next" type="button" data-next="counter" aria-describedby="hint-ticket" disabled>לדלפק <span class="arw" aria-hidden="true"></span></button>
+          <p class="next-hint" id="hint-ticket">מיינו את כל הכרטיסים כדי להמשיך.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 02 · DANA AT THE COUNTER ========== -->
+    <section class="stage scene scene--milk" id="counter" data-stage="counter" aria-labelledby="counter-title" hidden>
+      <div class="container">
+        <header class="section-head">
+          <p class="tag">פרק 02 · דנה בדלפק</p>
+          <h2 class="sign-title" id="counter-title">הכירו את <span class="brush brush--cobalt">דנה</span>.</h2>
+          <div class="guide" data-guide="counter"></div>
+        </header>
+
+        <div class="cafe" id="counter-cafe">
+          <div class="cafe__main">
+            <!-- One scene: Dana at the counter, her speech bubbles in the open wall space beside her -->
+            <div class="cafe__room">
+              <div class="cafe__lamp" aria-hidden="true"></div>
+              <div class="cafe__machine" aria-hidden="true"></div>
+              <div class="cafe__case" id="pastry-case" aria-hidden="true"></div>
+              <div class="cafe__door" aria-hidden="true"><div class="queue" id="counter-queue"><span class="queue__dots"></span><span class="queue__n"></span></div></div>
+              <figure class="person cafe__person" data-person="dana" data-mood="happy" aria-hidden="true"></figure>
+              <div class="cafe__counter" aria-hidden="true"><span class="cafe__plaque" dir="ltr">POLY</span></div>
+              <div class="cafe__next" id="counter-next"></div>
+              <div class="cafe__chat" role="log" aria-live="polite" aria-label="השיחה עם דנה"></div>
+            </div>
+            <div class="task" id="counter-task"></div>
+          </div>
+          <aside class="cafe__side" aria-label="הקבלה של דנה">
+            <div class="receipt-wrap" data-receipt="counter"></div>
+          </aside>
+        </div>
+
+        <div class="stage-next">
+          <button class="pill pill--ink js-next" type="button" data-next="build" aria-describedby="hint-counter" disabled>לעמדת ההכנה <span class="arw" aria-hidden="true"></span></button>
+          <p class="next-hint" id="hint-counter">סגרו את ההזמנה של דנה כדי להמשיך.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 03 · BUILD OMER'S ORDER ========== -->
+    <section class="stage scene scene--cobalt" id="build" data-stage="build" aria-labelledby="build-title" hidden>
+      <div class="container">
+        <header class="section-head section-head--light">
+          <p class="tag">פרק 03 · מכינים לעומר</p>
+          <h2 class="sign-title" id="build-title">בונים את <span class="brush brush--yellow">ההזמנה</span>.</h2>
+          <div class="guide" data-guide="build"></div>
+        </header>
+
+        <div class="prep" id="prep">
+          <div class="prep__order">
+            <div class="prep__customer">
+              <figure class="person person--small" data-person="omer" data-mood="happy" aria-hidden="true"></figure>
+              <div class="cafe__chat prep__chat" role="log" aria-live="polite" aria-label="השיחה עם עומר"></div>
+            </div>
+            <div class="receipt-wrap" data-receipt="build"></div>
+          </div>
+          <div class="prep__station" data-dnd="prep" id="prep-station"></div>
+        </div>
+
+        <div class="stage-next">
+          <button class="pill pill--milk js-next" type="button" data-next="allergy" aria-describedby="hint-build" disabled>לאלרגיות <span class="arw" aria-hidden="true"></span></button>
+          <p class="next-hint" id="hint-build">הכינו את המשקה של עומר כדי להמשיך.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 04 · ALLERGIES (MAYA) ========== -->
+    <section class="stage scene scene--red" id="allergy" data-stage="allergy" aria-labelledby="allergy-title" hidden>
+      <div class="container">
+        <header class="section-head section-head--light">
+          <p class="tag">פרק 04 · אלרגיות</p>
+          <h2 class="sign-title" id="allergy-title">אלרגיה היא אף פעם לא <span class="brush brush--yellow">ניחוש</span>.</h2>
+          <div class="guide" data-guide="allergy"></div>
+        </header>
+
+        <ol class="principles list-reset" id="principles"></ol>
+        <p class="method-note" id="allergy-note"></p>
+
+        <div class="allergy-play" data-dnd="allergy">
+          <div class="allergy-play__scene">
+            <figure class="person person--small" data-person="maya" data-mood="happy" aria-hidden="true"></figure>
+            <div class="cafe__chat allergy-play__chat" role="log" aria-live="polite" aria-label="השיחה עם מאיה"></div>
+          </div>
+          <div class="allergy-play__receipt"><div class="receipt-wrap" data-receipt="allergy"></div></div>
+          <div class="task allergy-play__task" id="allergy-task"></div>
+        </div>
+
+        <div class="stage-next">
+          <button class="pill pill--milk js-next" type="button" data-next="readback" aria-describedby="hint-allergy" disabled>להקראה <span class="arw" aria-hidden="true"></span></button>
+          <p class="next-hint" id="hint-allergy">שאלו, סמנו ועדכנו את צוות ההכנה כדי להמשיך.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 05 · READ IT BACK ========== -->
+    <section class="stage scene scene--yellow" id="readback" data-stage="readback" aria-labelledby="readback-title" hidden>
+      <div class="container">
+        <header class="section-head">
+          <p class="tag">פרק 05 · הקראה חוזרת</p>
+          <h2 class="sign-title" id="readback-title">מקריאים. ואז <span class="brush brush--red">שולחים</span>.</h2>
+          <div class="guide" data-guide="readback"></div>
+        </header>
+
+        <!-- Listen: a spoken read-back (speechSynthesis) with synced speech bubbles -->
+        <div class="listen" id="listen"></div>
+        <ol class="tips list-reset" id="readback-tips"></ol>
+
+        <!-- Activity: build the read-back in the right order, then play it -->
+        <div class="chunk">
+          <h3 class="sign-sub">סדרו את <span class="brush brush--red">החזרה</span>.</h3>
+          <p class="instruction" id="seq-instruction"></p>
+          <div class="seq" id="seq" data-dnd="seq"></div>
+        </div>
+
+        <div class="stage-next">
+          <button class="pill pill--ink js-next" type="button" data-next="final" aria-describedby="hint-readback" disabled>למשמרת <span class="arw" aria-hidden="true"></span></button>
+          <p class="next-hint" id="hint-readback">האזינו לשיחה וסדרו את החזרה כדי להמשיך.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 06 · THE SHIFT (final, scored) ========== -->
+    <section class="stage scene scene--sky" id="final" data-stage="final" aria-labelledby="final-title" hidden>
+      <div class="container">
+        <header class="section-head">
+          <p class="tag">פרק 06 · המשמרת</p>
+          <h2 class="sign-title" id="final-title">המשמרת <span class="brush brush--red">שלכם</span>.</h2>
+          <p class="lede" id="shift-intro"></p>
+          <div class="guide" data-guide="final"></div>
+        </header>
+
+        <form class="shift" id="quiz-form" novalidate>
+          <div class="shift__start card" id="shift-start">
+            <label class="shift__label" for="learner-name">מה כתוב על התג שלכם?</label>
+            <div class="name-tag">
+              <span class="name-tag__head" dir="ltr">POLY · CREW</span>
+              <input class="name-tag__input" type="text" id="learner-name" name="learnerName" autocomplete="given-name" maxlength="30" placeholder="שם פרטי" required aria-describedby="name-help name-error">
+            </div>
+            <p class="small" id="name-help">בין 2 ל-30 אותיות. השם יופיע בכרטיס הסיום.</p>
+            <p class="field-error" id="name-error" role="alert"></p>
+            <button class="pill pill--ink pill--big" type="submit" id="shift-begin">לפתוח את הקופה</button>
+          </div>
+
+          <div class="shift__play" id="shift-play" hidden>
+            <div class="shift__scene">
+              <figure class="person person--small" data-person="noam" data-mood="happy" aria-hidden="true"></figure>
+              <div class="cafe__chat shift__chat" role="log" aria-live="polite" aria-label="השיחה עם נועם"></div>
+            </div>
+            <div class="receipt-wrap" data-receipt="shift"></div>
+            <div class="task shift__task" id="shift-task"></div>
+          </div>
+          <p class="field-error" id="quiz-error" role="alert"></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- ========== END · DONE ========== -->
+    <section class="stage scene scene--milk" id="done" data-stage="done" aria-labelledby="done-title" hidden>
+      <div class="container done">
+        <div class="done__copy">
+          <p class="tag">סיום</p>
+          <h2 class="sign-title" id="done-title">המשמרת נסגרה<span id="done-name"></span>.</h2>
+          <p class="lede" id="done-verdict"></p>
+          <h3 class="sign-sub sign-sub--small">מה לוקחים איתכם</h3>
+          <ol class="takeaways list-reset">
+            <li><span>01</span>לפני ששולחים הזמנה, בודקים שיש בה גודל, טמפרטורה, סוג חלב, שינויים, אוכל, וכאן או לקחת.</li>
+            <li><span>02</span>כשבקשה לא ברורה, שואלים שאלה קצרה ומציעים אפשרויות.</li>
+            <li><span>03</span>לא בוחרים בשביל הלקוח, גם כשנראה שזה ברור.</li>
+            <li><span>04</span>שואלים כל לקוח אם יש לו אלרגיה, גם אם הוא לא הזכיר.</li>
+            <li><span>05</span>אלרגיה כותבים במפורש על הכרטיס, ואומרים אותה בקול לצוות ההכנה.</li>
+            <li><span>06</span>לפני ששולחים להכנה, חוזרים עם הלקוח על כל ההזמנה ושואלים "נכון?".</li>
+          </ol>
+        </div>
+        <div class="done__ticket">
+          <div class="receipt-wrap"><div class="receipt receipt--final" aria-labelledby="receipt-title">
+            <div class="receipt__shop"><span dir="ltr">POLY</span><small>כרטיס סיום משמרת</small></div>
+            <p class="receipt__title" id="receipt-title">סיכום</p>
+            <dl class="receipt__sum">
+              <div><dt>שם</dt><dd id="receipt-name">—</dd></div>
+              <div><dt>יחידה</dt><dd>לקחת הזמנה בלי לנחש</dd></div>
+              <div><dt>ציון המשמרת</dt><dd id="receipt-score">—</dd></div>
+              <div><dt>תרגול, ניסיון ראשון</dt><dd id="receipt-practice">—</dd></div>
+            </dl>
+            <ul class="receipt__breakdown list-reset" id="receipt-breakdown"></ul>
+            <p class="receipt__lms" id="lms-status" role="status" hidden></p>
+            <div class="barcode" aria-hidden="true"></div>
+          </div></div>
+          <button class="pill pill--ink" type="button" id="restart-btn">להתחיל מחדש <span aria-hidden="true">↺</span></button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row g-4 footer-grid">
+        <div class="col-md-5">
+          <p class="footer-word" dir="ltr">POLY</p>
+          <p class="small">לומדה לעובדי דלפק: לקחת הזמנה בלי לנחש. הלקוחות וההזמנות הם דוגמאות בלבד, ולא נוהל או תפריט רשמי.</p>
+        </div>
+        <ul class="list-reset footer-links col-md-3">
+          <li><a href="#welcome">פתיחה</a></li>
+          <li><a href="#ticket" data-stage-link="ticket">מה יש בהזמנה</a></li>
+          <li><a href="#counter" data-stage-link="counter">דנה בדלפק</a></li>
+          <li><a href="#final" data-stage-link="final">המשמרת</a></li>
+        </ul>
+        <ul class="list-reset small footer-credits col-md-4">
+          <li>HTML, CSS ו-JavaScript, עם Bootstrap 5 (רשת ומחלקות עזר).</li>
+          <li>Phudu, Karantina, Inter, Heebo, Courier Prime · Google Fonts, SIL OFL</li>
+          <li>כל האיורים צוירו ב-SVG וב-CSS במיוחד לפרויקט.</li>
+          <li>© 2026 Poly Crew Academy · פרויקט אקדמי, תכנות 3 · נבנה בעזרת בינה מלאכותית</li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/SCORM_API_wrapper.js"></script>
+  <script src="js/scorm.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
