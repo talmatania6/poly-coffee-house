@@ -513,12 +513,14 @@ function initSign() {
     if (sign.open || e.button) return;
     e.preventDefault();
     sign.drag = { x: e.clientX, last: e.clientX, id: e.pointerId, vx: 0 };
+    sign.moved = 0;
     try { board.setPointerCapture(e.pointerId); } catch { /* released already */ }
     board.classList.add('is-grabbed', 'is-touched');
   });
   board.addEventListener('pointermove', (e) => {
     if (!sign.drag || e.pointerId !== sign.drag.id) return;
     const dx = e.clientX - sign.drag.x;
+    sign.moved = Math.max(sign.moved, Math.abs(dx));
     sign.drag.vx = sign.drag.vx * 0.6 + (e.clientX - sign.drag.last) * 0.4;
     sign.drag.last = e.clientX;
     // Resistance: easy at first, heavier near the edge-on point, then it falls over.
@@ -535,13 +537,12 @@ function initSign() {
   board.addEventListener('pointerup', release);
   board.addEventListener('pointercancel', release);
   board.addEventListener('lostpointercapture', release);
-  // A click (or Enter / Space) does not turn the sign; it only wiggles to invite a drag.
+  // Dragging is the playful way in; a plain tap, Enter or Space turns the sign too
+  // (WCAG 2.1, 2.5.1: a drag gesture needs a single-pointer alternative).
   board.addEventListener('click', (e) => {
     e.preventDefault();
-    if (sign.open) return;
-    board.classList.remove('is-hinting');
-    void board.offsetWidth;
-    board.classList.add('is-hinting', 'is-touched');
+    if (sign.open || sign.moved > 6) { sign.moved = 0; return; }
+    completeSign(1);
   });
   board.addEventListener('keydown', (e) => {
     if (sign.open || (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight')) return;
