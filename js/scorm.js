@@ -7,14 +7,12 @@
    ============================================================= */
 
 const SCORM_TEXT = {
-  standalone: 'היחידה פועלת מחוץ למערכת הקורס: אפשר לתרגל, אבל התשובות והציון לא יישמרו.',
   review: 'היחידה פתוחה במצב צפייה: אפשר לעבור עליה, אבל התשובות והציון לא יישמרו.',
   nameFromLms: 'השם נלקח ממערכת הקורס. הוא יופיע בכרטיס הסיום.',
   afterSubmit: 'המשמרת כבר נשלחה למערכת הקורס. אפשר לתרגל שוב, אבל התרגול החוזר לא יישמר.',
   // Line on the completion card (#lms-status)
   saved: 'הציון נשמר במערכת הקורס.',
   saveFailed: 'לא הצלחנו לשמור את הציון במערכת הקורס. כדאי לפנות למדריך/ה.',
-  notSavedStandalone: 'הציון לא נשמר: היחידה פועלת מחוץ למערכת הקורס.',
   notSavedReview: 'מצב צפייה: הציון לא נשמר.'
 };
 
@@ -63,14 +61,12 @@ function scormSet(field, value) {
 function initScorm() {
   if (!window.pipwerks || !pipwerks.SCORM) {
     console.warn('[SCORM] Wrapper not found – running in standalone mode.');
-    showLmsNotice('standalone');
     return;
   }
 
   isScormConnected = pipwerks.SCORM.init() === true;
   if (!isScormConnected) {
     console.info('[SCORM] No LMS found – running in standalone mode.');
-    showLmsNotice('standalone');
     return;
   }
 
@@ -113,7 +109,8 @@ function applyLearnerName() {
   if (help) help.textContent = SCORM_TEXT.nameFromLms;
 }
 
-// Tell the learner when results are not being saved.
+// Inside the LMS: tell the learner when results are not being saved (review mode, practice after sending).
+// Outside the LMS (GitHub Pages, local) nothing is shown: the module simply works as practice.
 function showLmsNotice(kind) {
   const notice = document.getElementById('lms-notice');
   const text = document.getElementById('lms-notice-text');
@@ -287,7 +284,7 @@ document.addEventListener('module:complete', (event) => {
   if (!Array.isArray(results) || results.some((r) => !r || !Array.isArray(r.picked))) return;
   isFinalized = true;
 
-  if (!isScormConnected) { showSaveStatus('notSavedStandalone'); return; }
+  if (!isScormConnected) return; // outside the LMS: no save line on the end card
   if (!canReport) { showSaveStatus('notSavedReview'); closeScormSession(); return; }
 
   const sentOk = sendInteractionsToLMS(buildInteractions(results));
@@ -297,7 +294,7 @@ document.addEventListener('module:complete', (event) => {
 
 // Restarting after the shift was sent: practice only, nothing is reported again
 document.addEventListener('click', (event) => {
-  if (!isFinalized || !event.target.closest || !event.target.closest('#restart-btn')) return;
+  if (runMode === 'standalone' || !isFinalized || !event.target.closest || !event.target.closest('#restart-btn')) return;
   showLmsNotice(runMode === 'normal' ? 'afterSubmit' : runMode);
 });
 
