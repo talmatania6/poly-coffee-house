@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<manifest identifier="polyCrewAcademySCORM12" version="1.0"
+<manifest identifier="polyCoffeeHouseSCORM12" version="1.0"
   xmlns="http://www.imsproject.org/xsd/imscp_rootv1p1p2"
   xmlns:adlcp="http://www.adlnet.org/xsd/adlcp_rootv1p2"
   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
@@ -16,7 +16,7 @@
   <!-- Course structure -->
   <organizations default="org1">
     <organization identifier="org1">
-      <title>Poly Crew Academy</title>
+      <title>Poly Coffee House</title>
       <item identifier="item1" identifierref="resource1" isvisible="true">
         <title>קבלת הזמנות בדלפק</title>
       </item>

@@ -1,5 +1,5 @@
 /* =============================================================
-   Poly Crew Academy · לקחת הזמנה בלי לנחש
+   Poly Coffee House · לקחת הזמנה בלי לנחש
    Module logic: shutter intro, stage flow & progress, scroll
    animations (reveal, parallax, pinned story), characters,
    receipts, the café scene, prep station, allergy labels,
