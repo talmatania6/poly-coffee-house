@@ -1,14 +1,14 @@
 /* =============================================================
-   poly coffeehouse · לקחת הזמנה בלי לנחש
+   poly coffeehouse · Take an Order Without Guessing
    All learner-facing text (Hebrew). Logic lives in app.js.
    Every activity has its own customer and its own order:
-     stage 02 example · קפוצ׳ינו בינוני חם, סויה, שוט נוסף, קרואסון
-     ask vs. assume   · הפוך קטן עם סויה
-     דנה (counter)    · לאטה קר גדול, שיבולת שועל, בלי סוכר, מאפין אוכמניות מחומם, לקחת
-     עומר (build)     · לאטה קר בינוני, שוט נוסף, חלב שקדים, לשבת כאן
-     מאיה (allergy)   · צ׳אי לאטה בינוני חם, עוגיית שוקולד, לקחת, אלרגיה לבוטנים
-     הלקוח (read-back)· אמריקנו קטן חם, חלב סויה בצד, כריך גבינה מחומם, לקחת
-     נועם (final)     · פלאט וייט גדול חם, שוט אחד, שיבולת שועל, עוגיית שוקולד, לקחת, שומשום
+     stage 02 example · medium hot cappuccino, soy, extra shot, croissant
+     ask vs. assume   · small latte with soy
+     Dana (counter)   · large iced latte, oat, no sugar, warmed blueberry muffin, to go
+     Omer (build)     · medium iced latte, extra shot, almond milk, for here
+     Maya (allergy)   · medium hot chai latte, chocolate cookie, to go, peanut allergy
+     customer (read-back) · small hot americano, soy milk on the side, warmed cheese sandwich, to go
+     Noam (final)     · large hot flat white, one shot, oat, chocolate cookie, to go, sesame
    ============================================================= */
 'use strict';
 
@@ -41,7 +41,7 @@ const PEOPLE = {
   boss:  { hair: 'pony',  hairColor: '#1d1d1d', shirt: '#1d1d1d', skin: '#d9a477', top: 'apron', apronColor: '#ffd23f', headset: true, badge: true }
 };
 
-/* רותם, the shift supervisor, guides the learner with one short line per chapter. */
+/* Rotem, the shift supervisor, guides the learner with one short line per chapter. */
 const BOSS_NAME = 'רותם';
 const GUIDE = {
   welcome: 'בוקר טוב! אני רותם, האחמ"שית. היום אני איתכם במשמרת הראשונה.',
@@ -54,7 +54,7 @@ const GUIDE = {
 };
 
 /* =============================================================
-   Stage 02 · מה יש בהזמנה: pinned scroll story, one detail at a time.
+   Stage 02 · What's in the order: pinned scroll story, one detail at a time.
    The receipt here is a neutral example order (not Dana's).
    ============================================================= */
 const FIELDS = [
@@ -95,7 +95,7 @@ const SORT_ITEMS = [
 ];
 
 /* =============================================================
-   Stage 03 · דנה בדלפק. One decision at a time.
+   Stage 03 · Dana at the counter. One decision at a time.
    ============================================================= */
 const COUNTER = {
   queueStart: 6,
@@ -177,7 +177,7 @@ const COUNTER = {
 };
 
 /* =============================================================
-   Stage 04 · מכינים לעומר: prep counter, step by step.
+   Stage 04 · Making Omer's order: prep counter, step by step.
    ============================================================= */
 const BUILD = {
   receipt: { no: '0419', time: '08:14', customer: 'עומר' },
@@ -205,7 +205,7 @@ const BUILD = {
 };
 
 /* =============================================================
-   Stage 05 · אלרגיות: מאיה. Ask, label, tell.
+   Stage 05 · Allergies: Maya. Ask, label, tell.
    ============================================================= */
 const ALLERGY = {
   receipt: { no: '0426', time: '08:20', customer: 'מאיה' },
@@ -278,9 +278,9 @@ const VOICES = {
 };
 
 /* =============================================================
-   Stage 06 · הקראה חוזרת.
+   Stage 06 · Read-back.
    1) An audio scene: the learner presses Play and hears a barista
-      read an order back to שירה, who corrects a mistake in time.
+      read an order back to Shira, who corrects a mistake in time.
    2) A practice challenge: put a read-back in the right order,
       then play it.
    ============================================================= */
@@ -339,7 +339,7 @@ const READBACK = {
   done: 'הלקוח אישר. עכשיו שולחים להכנה.'
 };
 /* =============================================================
-   Stage 07 · המשמרת: a new customer (נועם), a new order.
+   Stage 07 · The shift: a new customer (Noam), a new order.
    Four scored decisions + a closing read-back.
    ============================================================= */
 const SHIFT = {

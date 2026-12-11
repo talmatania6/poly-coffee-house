@@ -1,5 +1,5 @@
 /* =============================================================
-   Poly Coffee House · לקחת הזמנה בלי לנחש
+   Poly Coffee House · Take an Order Without Guessing
    Module logic: shutter intro, stage flow & progress, scroll
    animations (reveal, parallax, pinned story), characters,
    receipts, the café scene, prep station, allergy labels,
@@ -260,7 +260,7 @@ function startHero() {
 }
 
 /* The hero receipt: printed line by line. Every detail gets a check;
-   the allergy line first asks "שאלתם?" and then resolves. The order is
+   the allergy line first asks "Did you ask?" and then resolves. The order is
    its own (not one of the orders used later in the module). */
 const HERO_TICKET = [
   ['משקה', 'קפוצ׳ינו'], ['גודל', 'גדול'], ['חם או קר', 'חם'], ['חלב', 'קוקוס'],
@@ -749,7 +749,7 @@ function renderStory() {
       <p class="story-card__why">${f.why}</p>
     </li>`).join('');
   $('#story-count').innerHTML = '<span id="story-n"></span><span class="story__bar"><i></i></span>';
-  // The scroll cue lives on the progress line, next to "פרט 1/8"
+  // The scroll cue lives on the progress line, next to "Detail 1/8"
   const cue = $('#story-cue');
   if (cue) $('#story-count').append(cue);
   // Mobile: swiping the cards moves the receipt along
@@ -890,7 +890,7 @@ function renderDeck() {
   bindDeckSwipe();
 }
 
-/* Swipe: in RTL the "שאלה" tray is on the right, "ניחוש" on the left. */
+/* Swipe: in RTL the "Question" tray is on the right, "Guess" on the left. */
 function bindDeckSwipe() {
   const deck = $('#deck');
   if (deck.dataset.swipe) return;
@@ -1254,7 +1254,7 @@ async function finishCounterStep(index) {
 /* =============================================================
    9. Stage 04 · prep station: a real bar. Cups on the shelf, an
    espresso machine with a live coffee stream, an ice bin and milk
-   cartons. רותם coaches in a speech bubble; עומר reacts in his.
+   cartons. Rotem coaches in a speech bubble; Omer reacts in his.
    Everything is dragged to the cup under the machine (or tapped,
    then the cup is tapped). Wrong drops bounce back to their place.
    ============================================================= */
@@ -1473,7 +1473,7 @@ function advancePrep(fresh, delay = 900) {
   }, reducedMotion.matches ? 0 : delay);
 }
 
-/* Something went wrong: עומר says so, רותם looks concerned, the item shakes. */
+/* Something went wrong: Omer says so, Rotem looks concerned, the item shakes. */
 function prepOops(value, text, coach) {
   const p = state.prep;
   const { chat, figure } = prepEls();
@@ -1704,10 +1704,11 @@ function placeAllergy(cardId, zoneId) {
 
 /* =============================================================
    11. Stage 06 · read-back
-   a) Listen: the conversation is spoken with the browser's own
-      speech engine (speechSynthesis), a different voice (or pitch)
-      for the barista and for שירה, with the bubbles in sync.
-      Without a Hebrew voice, it plays as timed captions.
+   a) Listen: the conversation plays from recorded audio files
+      (audio/rb-*.wav, a male voice for the barista and a female
+      voice for Shira), with the bubbles in sync. If a file cannot
+      play, the browser's speech engine (speechSynthesis) reads the
+      line; without a Hebrew voice, it plays as timed captions.
    b) Build it: drag the parts of a read-back into the right order,
       then play your own read-back.
    ============================================================= */
