@@ -496,6 +496,14 @@ function completeSign(dir) {
   if (sign.open) return;
   sign.open = true;
   const board = $('#shutter-open');
+  // Enter / Space never touch the board, so the idle "tease" wiggle would
+  // still own the transform and hide the flip. Stop it, start from flat,
+  // then turn, so every way in spins the same.
+  if (!board.classList.contains('is-touched')) {
+    board.classList.add('is-touched');
+    setSignAngle(0);
+    void board.offsetWidth;
+  }
   setSignAngle(180 * dir, { settle: true });
   board.setAttribute('aria-checked', 'true');
   board.setAttribute('aria-label', UI.signAriaOpen);
