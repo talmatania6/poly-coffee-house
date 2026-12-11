@@ -2448,10 +2448,17 @@ function finishModule() {
 /* =============================================================
    15. Shutter, init, reset & events
    ============================================================= */
+/* While the shutter is down, the page behind it is out of reach:
+   Tab and screen readers cannot land on buttons nobody can see. */
+function lockBehindShutter(locked) {
+  $$('.topbar, #main, .site-footer').forEach((el) => { el.inert = locked; });
+}
+
 function openShutter() {
   const shutter = $('#shutter');
   if (!shutter || shutter.classList.contains('is-open')) return;
   shutter.classList.add('is-open');
+  lockBehindShutter(false);
   printSound.shutter();
   setTimeout(startHero, reducedMotion.matches ? 0 : 1100);
   setTimeout(() => document.body.classList.remove('is-locked'), reducedMotion.matches ? 0 : 900);
@@ -2640,5 +2647,6 @@ document.addEventListener('DOMContentLoaded', () => {
     $('#welcome-title').classList.add('is-in');
   } else {
     document.body.classList.add('is-locked');
+    lockBehindShutter(true);
   }
 });

@@ -93,13 +93,6 @@ img, svg { max-width: 100%; }
 [tabindex="-1"]:focus { outline: none; }
 .scene--cobalt :focus-visible, .scene--red :focus-visible { outline-color: var(--yellow); }
 
-.skip-link {
-  position: absolute; inset-inline-start: 0.75rem; top: -5rem; z-index: 5000;
-  padding: 0.625rem 1rem; background: var(--ink); color: var(--yellow);
-  border-radius: 62.4375rem; font-weight: 800; text-decoration: none;
-}
-.skip-link:focus { top: 0.75rem; }
-
 /* Film grain over everything (like printed paper) */
 .grain {
   position: fixed; inset: 0; z-index: 3500; pointer-events: none;
